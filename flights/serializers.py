@@ -7,6 +7,18 @@ class FlightSerializer(serializers.ModelSerializer):
         model = Flight
         fields = "__all__"
 
+    def validate(self, attrs):
+        departure = attrs.get("departure_time", getattr(self.instance, "departure_time", None))
+        arrival = attrs.get("arrival_time", getattr(self.instance, "arrival_time", None))
+        if departure and arrival and arrival <= departure:
+            raise serializers.ValidationError("Arrival time must be after departure time.")
+
+        total = attrs.get("total_seats", getattr(self.instance, "total_seats", None))
+        available = attrs.get("available_seats", getattr(self.instance, "available_seats", None))
+        if total is not None and available is not None and available > total:
+            raise serializers.ValidationError("Available seats cannot exceed total seats.")
+        return attrs
+
 
 class BookingSerializer(serializers.ModelSerializer):
     flight = FlightSerializer(read_only=True)                 # output: full flight details
@@ -29,9 +41,3 @@ class BookingSerializer(serializers.ModelSerializer):
 class FlightStatusSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=FlightStatus.choices)
 
-    def validate(self, attrs):
-        departure = attrs.get("departure_time", getattr(self.instance, "departure_time", None))
-        arrival = attrs.get("arrival_time", getattr(self.instance, "arrival_time", None))
-        if departure and arrival and arrival <= departure:
-            raise serializers.ValidationError("Arrival time must be after departure time.")
-        return attrs

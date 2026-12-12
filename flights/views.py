@@ -40,12 +40,12 @@ class FlightSearchView(APIView):
         if destination:
             qs = qs.filter(destination__iexact=destination)
         if date:
-            parsed = parse_date(date)
+            try:
+                parsed = parse_date(date)
+            except ValueError:
+                parsed = None
             if parsed is None:
-                return Response(
-                    {"error": "Invalid date. Use YYYY-MM-DD."},
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
+                return Response({"error": "Invalid date. Use YYYY-MM-DD."}, status=status.HTTP_400_BAD_REQUEST)
             qs = qs.filter(departure_time__date=parsed)
         if available == "true":
             qs = qs.filter(available_seats__gt=0)
