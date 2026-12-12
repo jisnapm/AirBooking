@@ -1,4 +1,10 @@
-### 
+# AirBooking API requests (VS Code "REST Client" extension)
+# 1. Run a Login request, copy the "access" value from the response.
+# 2. Replace YOUR_TOKEN in the request you want to send.
+# Demo logins (created by `python manage.py seed_data`):
+#   admin / Admin@12345    demo / Demo@12345    pending_user / Pending@12345
+
+### Register (stays pending until an admin approves)
 POST http://127.0.0.1:8000/api/auth/register/
 Content-Type: application/json
 
@@ -29,31 +35,35 @@ Content-Type: application/json
 
 ### All flights
 GET http://127.0.0.1:8000/api/flights/search/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
 
 ### By route
 GET http://127.0.0.1:8000/api/flights/search/?origin=COK&destination=DEL
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
 
 ### By date
 GET http://127.0.0.1:8000/api/flights/search/?date=2026-12-15
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
 
 ### Available only
 GET http://127.0.0.1:8000/api/flights/search/?available=true
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
 
 ### Bad date 
 GET http://127.0.0.1:8000/api/flights/search/?date=abc
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
 
 ### Detail
 GET http://127.0.0.1:8000/api/flights/1/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
+
+### Live tracking (OpenSky Network; "available": false when the flight is not in the air over India)
+GET http://127.0.0.1:8000/api/flights/1/live/
+Authorization: Bearer YOUR_TOKEN
 
 ### Missing flight
 GET http://127.0.0.1:8000/api/flights/999/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
+Authorization: Bearer YOUR_TOKEN
 
 ### No token
 GET http://127.0.0.1:8000/api/flights/search/
@@ -63,35 +73,35 @@ GET http://127.0.0.1:8000/api/flights/search/
 ### Book 2 seats 
 POST http://127.0.0.1:8000/api/bookings/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer YOUR_TOKEN
 
 { "flight_id": 1, "seats": 2 }
 
 ### Too many seats for the flight 
 POST http://127.0.0.1:8000/api/bookings/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer YOUR_TOKEN
 
 { "flight_id": 5, "seats": 9 }
 
 ### Zero seats 
 POST http://127.0.0.1:8000/api/bookings/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer YOUR_TOKEN
 
 { "flight_id": 1, "seats": 0 }
 
 ### Missing flight_id
 POST http://127.0.0.1:8000/api/bookings/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer YOUR_TOKEN
 
 { "seats": 1 }
 
 ### Flight doesn't exist
 POST http://127.0.0.1:8000/api/bookings/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer YOUR_TOKEN
 
 { "flight_id": 999, "seats": 1 }
 
@@ -105,22 +115,22 @@ Content-Type: application/json
 
 ### My bookings
 GET http://127.0.0.1:8000/api/bookings/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDkwMDMzLCJpYXQiOjE3OTcwODgyMzMsImp0aSI6Ijg5OThiMmNiNTI5ZTQxMmRhYjk4NzcxNGYxYTljMDVmIiwidXNlcl9pZCI6IjIifQ.q9XxKqmDpttQ5GWwvUFOKzWVVNbfP4J78sb9QUqkDtI
+Authorization: Bearer YOUR_TOKEN
 
 
 ### Booking detail 
 GET http://127.0.0.1:8000/api/bookings/1/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer YOUR_TOKEN
 
 
 ### Another user's booking
 GET http://127.0.0.1:8000/api/bookings/1/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYxMDg4LCJpYXQiOjE3OTcwNTkyODgsImp0aSI6ImQxM2E0MWUwNDg0NDQ5MGM4Nzk4ZjQxMzkzMmI5MzQ5IiwidXNlcl9pZCI6IjMifQ.wwZ_PdKBljCChKK4TfInAVtKP5m7zFf0rB49HiUvsow
+Authorization: Bearer YOUR_TOKEN
 
 
 ### Cancel (expect 200, status "cancelled", payment "refunded")
-POST http://127.0.0.1:8000/api/bookings/8/cancel/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDkwMDMzLCJpYXQiOjE3OTcwODgyMzMsImp0aSI6Ijg5OThiMmNiNTI5ZTQxMmRhYjk4NzcxNGYxYTljMDVmIiwidXNlcl9pZCI6IjIifQ.q9XxKqmDpttQ5GWwvUFOKzWVVNbfP4J78sb9QUqkDtI
+POST http://127.0.0.1:8000/api/bookings/1/cancel/
+Authorization: Bearer YOUR_TOKEN
 
 ### Cancel again (expect 400)
 POST http://127.0.0.1:8000/api/bookings/1/cancel/
@@ -135,78 +145,78 @@ POST http://127.0.0.1:8000/api/auth/login/
 Content-Type: application/json
 
 {
-  "username": "jisnapm",
-  "password": "Jisna@987"
+  "username": "admin",
+  "password": "Admin@12345"
 }
 
 ### Pending users 
 GET http://127.0.0.1:8000/api/admin/users/pending/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDc0MzQxLCJpYXQiOjE3OTcwNzI1NDEsImp0aSI6IjUyNjFmNzA1MGU1NTQ4ZDNiYjlmM2EyNTNkOWQ0NGEzIiwidXNlcl9pZCI6IjEifQ.Hf6Kz7ii0LSaAg9XQAM8QcHNWCThcfpZE2tvns6FCPM
+Authorization: Bearer YOUR_TOKEN
 
 ### Approve
 POST http://127.0.0.1:8000/api/admin/users/3/approve/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDc0MzQxLCJpYXQiOjE3OTcwNzI1NDEsImp0aSI6IjUyNjFmNzA1MGU1NTQ4ZDNiYjlmM2EyNTNkOWQ0NGEzIiwidXNlcl9pZCI6IjEifQ.Hf6Kz7ii0LSaAg9XQAM8QcHNWCThcfpZE2tvns6FCPM
+Authorization: Bearer YOUR_TOKEN
 
 ### Reject
 POST http://127.0.0.1:8000/api/admin/users/3/reject/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYzNTY5LCJpYXQiOjE3OTcwNjE3NjksImp0aSI6ImQwZWZjOWQ3Mzc0MDQ5YzY4ZmNlZDc1Mjk4ODAzM2EyIiwidXNlcl9pZCI6IjEifQ.WjML4daivYG0lQgVKmtzi8Pa1RQ1MszYrH_veM1crKw
+Authorization: Bearer YOUR_TOKEN
 
 
 
 ### All flights
 GET http://127.0.0.1:8000/api/admin/flights/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
-### Create 
+### Create flight
 POST http://127.0.0.1:8000/api/admin/flights/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 {
   "flight_no": "AI900", "airline": "Air India",
   "origin": "COK", "destination": "MAA",
-  "departure_time": "2026-12-20T08:00:00Z",
-  "arrival_time": "2026-12-20T09:15:00Z",
+  "departure_time": "2027-06-01T08:00:00Z",
+  "arrival_time": "2027-06-01T09:15:00Z",
   "price": "3500.00", "total_seats": 120
 }
 
 ### Edit price only
 PUT http://127.0.0.1:8000/api/admin/flights/1/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 { "price": "6000.00" }
 
 ### Update status
 PUT http://127.0.0.1:8000/api/admin/flights/1/status/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 { "status": "delayed" }
 
 ### Bad status
 PUT http://127.0.0.1:8000/api/admin/flights/1/status/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 { "status": "banana" }
 
 ### Delete a flight that has no bookings
 DELETE http://127.0.0.1:8000/api/admin/flights/6/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 ### Delete a flight that has bookings
 DELETE http://127.0.0.1:8000/api/admin/flights/1/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 ### Missing flight
 DELETE http://127.0.0.1:8000/api/admin/flights/999/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 
 ### Stats
 GET http://127.0.0.1:8000/api/admin/stats/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+Authorization: Bearer YOUR_TOKEN
 
 
 
@@ -221,25 +231,25 @@ Content-Type: application/json
 POST http://127.0.0.1:8000/api/auth/token/refresh/
 Content-Type: application/json
 
-{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQxMiwiaWF0IjoxNzk3MDY2NjEyLCJqdGkiOiJkMzY4MTg2YzA5YjI0NTFmYjkxZTMwMjE1Mzc3NTJjNyIsInVzZXJfaWQiOiIyIn0.ibgjCUakWxmA6JqSa2mUPxkc_myWWOR9IRLyzPiDg8c" }
+{ "refresh": "YOUR_REFRESH_TOKEN" }
 
 ### Reuse the old refresh token (it was blacklisted by rotation)
 POST http://127.0.0.1:8000/api/auth/token/refresh/
 Content-Type: application/json
 
-{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQxMiwiaWF0IjoxNzk3MDY2NjEyLCJqdGkiOiJkMzY4MTg2YzA5YjI0NTFmYjkxZTMwMjE1Mzc3NTJjNyIsInVzZXJfaWQiOiIyIn0.ibgjCUakWxmA6JqSa2mUPxkc_myWWOR9IRLyzPiDg8c" }
+{ "refresh": "YOUR_REFRESH_TOKEN" }
 
 ### Logout with the NEW refresh token
 POST http://127.0.0.1:8000/api/auth/logout/
 Content-Type: application/json
 
-{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQ1NywiaWF0IjoxNzk3MDY2NjU3LCJqdGkiOiJlY2ZiM2I0OGEwMTQ0MDBiOGI3ZjFiODE4MWZiNjZhZiIsInVzZXJfaWQiOiIyIn0.4IXOiyWmAxr3m-IG6T8zw6w4aw6sak13hLc94ONsUjw" }
+{ "refresh": "YOUR_REFRESH_TOKEN" }
 
 ### Refresh after logout (expect 401)
 POST http://127.0.0.1:8000/api/auth/token/refresh/
 Content-Type: application/json
 
-{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQ1NywiaWF0IjoxNzk3MDY2NjU3LCJqdGkiOiJlY2ZiM2I0OGEwMTQ0MDBiOGI3ZjFiODE4MWZiNjZhZiIsInVzZXJfaWQiOiIyIn0.4IXOiyWmAxr3m-IG6T8zw6w4aw6sak13hLc94ONsUjw" }
+{ "refresh": "YOUR_REFRESH_TOKEN" }
 
 ### Logout with invalid token
 POST http://127.0.0.1:8000/api/auth/logout/
