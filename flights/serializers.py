@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from flights.models import Flight, Booking, FlightStatus
+from django.utils import timezone
 
 
 class FlightSerializer(serializers.ModelSerializer):
@@ -19,6 +20,11 @@ class FlightSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Available seats cannot exceed total seats.")
         return attrs
 
+    def validate_departure_time(self, value):
+        # Only block new flights; existing ones can still be edited after departure
+        if self.instance is None and value <= timezone.now():
+            raise serializers.ValidationError("Departure time must be in the future.")
+        return value
 
 class BookingSerializer(serializers.ModelSerializer):
     flight = FlightSerializer(read_only=True)                 # output: full flight details
