@@ -18,6 +18,15 @@ Content-Type: application/json
   "password": "StrongPass@123"
 }
 
+### 
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "test",
+  "password": "StrongPass@123"
+}
+
 ### All flights
 GET http://127.0.0.1:8000/api/flights/search/
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU4ODI2LCJpYXQiOjE3OTcwNTcwMjYsImp0aSI6ImU1ODQyNzJmYmRiYjQ4NmY5NDI2ZDAzZWRhZDU3YTE1IiwidXNlcl9pZCI6IjIifQ.b3FYOA5prj26Rv8Mpued3SyJcIPtdDwbSNHB6u6Yrxo
@@ -49,3 +58,61 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ### No token
 GET http://127.0.0.1:8000/api/flights/search/
 
+
+
+### Book 2 seats 
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+{ "flight_id": 1, "seats": 2 }
+
+### Too many seats for the flight 
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+{ "flight_id": 5, "seats": 9 }
+
+### Zero seats 
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+{ "flight_id": 1, "seats": 0 }
+
+### Missing flight_id
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+{ "seats": 1 }
+
+### Flight doesn't exist
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+{ "flight_id": 999, "seats": 1 }
+
+
+### No token
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+
+{ "flight_id": 1, "seats": 1 }
+
+
+### My bookings
+GET http://127.0.0.1:8000/api/bookings/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+
+### Booking detail 
+GET http://127.0.0.1:8000/api/bookings/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+
+
+### Another user's booking
+GET http://127.0.0.1:8000/api/bookings/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYxMDg4LCJpYXQiOjE3OTcwNTkyODgsImp0aSI6ImQxM2E0MWUwNDg0NDQ5MGM4Nzk4ZjQxMzkzMmI5MzQ5IiwidXNlcl9pZCI6IjMifQ.wwZ_PdKBljCChKK4TfInAVtKP5m7zFf0rB49HiUvsow

@@ -1,8 +1,10 @@
 from django.urls import path
-from flights.views import FlightDetailView, FlightSearchView
+from flights import views as v 
 
 
 urlpatterns = [
-    path("flights/search/", FlightSearchView.as_view()),
-    path("flights/<int:pk>/", FlightDetailView.as_view()),
+    path("flights/search/", v.FlightSearchView.as_view()),
+    path("flights/<int:pk>/", v.FlightDetailView.as_view()),
+    path("bookings/", v.BookingListCreateView.as_view()),
+    path("bookings/<int:pk>/", v.BookingDetailView.as_view()),
 ]
