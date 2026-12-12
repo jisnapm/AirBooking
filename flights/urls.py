@@ -7,4 +7,5 @@ urlpatterns = [
     path("flights/<int:pk>/", v.FlightDetailView.as_view()),
     path("bookings/", v.BookingListCreateView.as_view()),
     path("bookings/<int:pk>/", v.BookingDetailView.as_view()),
+    path("bookings/<int:pk>/cancel/", v.BookingCancelView.as_view()),
 ]

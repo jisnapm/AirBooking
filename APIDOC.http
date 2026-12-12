@@ -105,7 +105,7 @@ Content-Type: application/json
 
 ### My bookings
 GET http://127.0.0.1:8000/api/bookings/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYwNzY5LCJpYXQiOjE3OTcwNTg5NjksImp0aSI6IjE1OTU2OTMzOWE4ODRkMTg5MzAzNTM5OTEwOTI0NTE2IiwidXNlcl9pZCI6IjIifQ.1OTtF6uCcsq3GvWdFKf3tlOOj54aygEwMoumuyVrVpo
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDkwMDMzLCJpYXQiOjE3OTcwODgyMzMsImp0aSI6Ijg5OThiMmNiNTI5ZTQxMmRhYjk4NzcxNGYxYTljMDVmIiwidXNlcl9pZCI6IjIifQ.q9XxKqmDpttQ5GWwvUFOKzWVVNbfP4J78sb9QUqkDtI
 
 
 ### Booking detail 
@@ -116,6 +116,17 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ### Another user's booking
 GET http://127.0.0.1:8000/api/bookings/1/
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYxMDg4LCJpYXQiOjE3OTcwNTkyODgsImp0aSI6ImQxM2E0MWUwNDg0NDQ5MGM4Nzk4ZjQxMzkzMmI5MzQ5IiwidXNlcl9pZCI6IjMifQ.wwZ_PdKBljCChKK4TfInAVtKP5m7zFf0rB49HiUvsow
+
+
+### Cancel (expect 200, status "cancelled", payment "refunded")
+POST http://127.0.0.1:8000/api/bookings/8/cancel/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDkwMDMzLCJpYXQiOjE3OTcwODgyMzMsImp0aSI6Ijg5OThiMmNiNTI5ZTQxMmRhYjk4NzcxNGYxYTljMDVmIiwidXNlcl9pZCI6IjIifQ.q9XxKqmDpttQ5GWwvUFOKzWVVNbfP4J78sb9QUqkDtI
+
+### Cancel again (expect 400)
+POST http://127.0.0.1:8000/api/bookings/1/cancel/
+Authorization: Bearer YOUR_TOKEN
+
+
 
 
 # ADMIN

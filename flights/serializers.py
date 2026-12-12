@@ -31,11 +31,11 @@ class BookingSerializer(serializers.ModelSerializer):
         model = Booking
         fields = (
             "id", "booking_reference", "flight", "flight_id", "seats",
-            "seats_booked", "total_price", "payment_status", "created_at",
+            "seats_booked", "total_price", "payment_status", "status", "created_at",
         )
         read_only_fields = (
             "id", "booking_reference", "seats_booked",
-            "total_price", "payment_status", "created_at",
+            "total_price", "payment_status", "status", "created_at",
         )
 
 class FlightStatusSerializer(serializers.Serializer):

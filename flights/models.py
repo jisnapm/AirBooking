@@ -42,6 +42,12 @@ class PaymentStatus(models.TextChoices):
     PENDING = "pending", "Pending"
     PAID = "paid", "Paid"
     FAILED = "failed", "Failed"
+    REFUNDED = "refunded", "Refunded"
+
+
+class BookingStatus(models.TextChoices):
+    CONFIRMED = "confirmed", "Confirmed"
+    CANCELLED = "cancelled", "Cancelled"
 
 
 class Booking(models.Model):
@@ -57,6 +63,11 @@ class Booking(models.Model):
         max_length=10,
         choices=PaymentStatus.choices,
         default=PaymentStatus.PENDING,
+    )
+    status = models.CharField(
+        max_length=10,
+        choices=BookingStatus.choices,
+        default=BookingStatus.CONFIRMED,
     )
     booking_reference = models.CharField(max_length=12, unique=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)

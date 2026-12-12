@@ -8,9 +8,9 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAdminUser
-from django.db.models import Count, Sum
+from django.db.models import Count, Sum, Q
 
-from flights.models import Booking, Flight, FlightStatus, PaymentStatus
+from flights.models import Booking, Flight, FlightStatus, PaymentStatus, BookingStatus
 from flights.serializers import BookingSerializer, FlightSerializer, FlightStatusSerializer
 from accounts.models import User
 
@@ -117,6 +117,35 @@ class BookingDetailView(APIView):
         return Response(BookingSerializer(booking).data)
 
 
+class BookingCancelView(APIView):
+    def post(self, request, pk):
+        with transaction.atomic():
+            booking = Booking.objects.select_for_update().filter(pk=pk, user=request.user).first()
+            if booking is None:
+                return Response({"error": "Booking not found."}, status=status.HTTP_404_NOT_FOUND)
+            if booking.status == BookingStatus.CANCELLED:
+                return Response({"error": "This booking is already cancelled."}, status=status.HTTP_400_BAD_REQUEST)
+
+            flight = Flight.objects.select_for_update().get(pk=booking.flight_id)
+            if flight.departure_time <= timezone.now():
+                return Response(
+                    {"error": "This flight has already departed and can't be cancelled."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            # Give the seats back (never above the flight's capacity)
+            flight.available_seats = min(flight.available_seats + booking.seats_booked, flight.total_seats)
+            flight.save(update_fields=["available_seats"])
+
+            booking.status = BookingStatus.CANCELLED
+            if booking.payment_status == PaymentStatus.PAID:
+                booking.payment_status = PaymentStatus.REFUNDED
+            booking.save(update_fields=["status", "payment_status"])
+
+        booking = Booking.objects.select_related("flight").get(pk=booking.pk)
+        return Response(BookingSerializer(booking).data)
+    
+
 class AdminFlightListCreateView(APIView):
     permission_classes = [IsAdminUser]
 
@@ -173,15 +202,16 @@ class AdminStatsView(APIView):
         revenue = Booking.objects.filter(payment_status=PaymentStatus.PAID).aggregate(
             total=Sum("total_price")
         )["total"]
-        per_flight = Flight.objects.annotate(booking_count=Count("bookings")).values(
-            "id", "flight_no", "origin", "destination", "booking_count"
-        )
+        per_flight = Flight.objects.annotate(
+            booking_count=Count("bookings", filter=Q(bookings__status=BookingStatus.CONFIRMED))
+        ).values("id", "flight_no", "origin", "destination", "booking_count")
         users = {"pending": 0, "approved": 0, "rejected": 0}
         for row in User.objects.values("approval_status").annotate(count=Count("id")):
             users[row["approval_status"]] = row["count"]
 
         return Response({
-            "total_bookings": Booking.objects.count(),
+            "total_bookings": Booking.objects.filter(status=BookingStatus.CONFIRMED).count(),
+            "cancelled_bookings": Booking.objects.filter(status=BookingStatus.CANCELLED).count(),
             "total_revenue": revenue or 0,
             "bookings_per_flight": list(per_flight),
             "users_by_status": users,
