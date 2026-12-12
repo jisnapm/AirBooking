@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from flights.models import Flight, Booking
+from flights.models import Flight, Booking, FlightStatus
 
 
 class FlightSerializer(serializers.ModelSerializer):
@@ -25,3 +25,13 @@ class BookingSerializer(serializers.ModelSerializer):
             "id", "booking_reference", "seats_booked",
             "total_price", "payment_status", "created_at",
         )
+
+class FlightStatusSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=FlightStatus.choices)
+
+    def validate(self, attrs):
+        departure = attrs.get("departure_time", getattr(self.instance, "departure_time", None))
+        arrival = attrs.get("arrival_time", getattr(self.instance, "arrival_time", None))
+        if departure and arrival and arrival <= departure:
+            raise serializers.ValidationError("Arrival time must be after departure time.")
+        return attrs

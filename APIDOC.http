@@ -116,3 +116,75 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ### Another user's booking
 GET http://127.0.0.1:8000/api/bookings/1/
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYxMDg4LCJpYXQiOjE3OTcwNTkyODgsImp0aSI6ImQxM2E0MWUwNDg0NDQ5MGM4Nzk4ZjQxMzkzMmI5MzQ5IiwidXNlcl9pZCI6IjMifQ.wwZ_PdKBljCChKK4TfInAVtKP5m7zFf0rB49HiUvsow
+
+
+# ADMIN
+
+### Pending users (expect 200 with admin token, 403 with a normal user)
+GET http://127.0.0.1:8000/api/admin/users/pending/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYzNTY5LCJpYXQiOjE3OTcwNjE3NjksImp0aSI6ImQwZWZjOWQ3Mzc0MDQ5YzY4ZmNlZDc1Mjk4ODAzM2EyIiwidXNlcl9pZCI6IjEifQ.WjML4daivYG0lQgVKmtzi8Pa1RQ1MszYrH_veM1crKw
+
+### Approve
+POST http://127.0.0.1:8000/api/admin/users/3/approve/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYzNTY5LCJpYXQiOjE3OTcwNjE3NjksImp0aSI6ImQwZWZjOWQ3Mzc0MDQ5YzY4ZmNlZDc1Mjk4ODAzM2EyIiwidXNlcl9pZCI6IjEifQ.WjML4daivYG0lQgVKmtzi8Pa1RQ1MszYrH_veM1crKw
+
+### Reject
+POST http://127.0.0.1:8000/api/admin/users/3/reject/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYzNTY5LCJpYXQiOjE3OTcwNjE3NjksImp0aSI6ImQwZWZjOWQ3Mzc0MDQ5YzY4ZmNlZDc1Mjk4ODAzM2EyIiwidXNlcl9pZCI6IjEifQ.WjML4daivYG0lQgVKmtzi8Pa1RQ1MszYrH_veM1crKw
+
+
+
+### All flights
+GET http://127.0.0.1:8000/api/admin/flights/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+### Create 
+POST http://127.0.0.1:8000/api/admin/flights/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+{
+  "flight_no": "AI900", "airline": "Air India",
+  "origin": "COK", "destination": "MAA",
+  "departure_time": "2026-12-20T08:00:00Z",
+  "arrival_time": "2026-12-20T09:15:00Z",
+  "price": "3500.00", "total_seats": 120
+}
+
+### Edit price only
+PUT http://127.0.0.1:8000/api/admin/flights/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+{ "price": "6000.00" }
+
+### Update status
+PUT http://127.0.0.1:8000/api/admin/flights/1/status/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+{ "status": "delayed" }
+
+### Bad status
+PUT http://127.0.0.1:8000/api/admin/flights/1/status/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+{ "status": "banana" }
+
+### Delete a flight that has no bookings
+DELETE http://127.0.0.1:8000/api/admin/flights/6/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+### Delete a flight that has bookings
+DELETE http://127.0.0.1:8000/api/admin/flights/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+### Missing flight
+DELETE http://127.0.0.1:8000/api/admin/flights/999/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+
+### Stats
+GET http://127.0.0.1:8000/api/admin/stats/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg

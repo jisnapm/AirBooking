@@ -7,9 +7,12 @@ from django.utils.dateparse import parse_date
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAdminUser
+from django.db.models import Count, Sum
 
 from flights.models import Booking, Flight, FlightStatus, PaymentStatus
-from flights.serializers import BookingSerializer, FlightSerializer
+from flights.serializers import BookingSerializer, FlightSerializer, FlightStatusSerializer
+from accounts.models import User
 
 
 class PaymentFailed(Exception):
@@ -112,3 +115,74 @@ class BookingDetailView(APIView):
             pk=pk,user=request.user,
             )
         return Response(BookingSerializer(booking).data)
+
+
+class AdminFlightListCreateView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        return Response(FlightSerializer(Flight.objects.all(), many=True).data)
+
+    def post(self, request):
+        serializer = FlightSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+class AdminFlightDetailView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request, pk):
+        flight = get_object_or_404(Flight, pk=pk)
+        return Response(FlightSerializer(flight).data)
+
+    def put(self, request, pk):
+        flight = get_object_or_404(Flight, pk=pk)
+        serializer = FlightSerializer(flight, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    def delete(self, request, pk):
+        flight = get_object_or_404(Flight, pk=pk)
+        if flight.bookings.exists():
+            return Response(
+                {"error": "This flight has bookings and can't be deleted. Mark it as cancelled instead."},
+                status=status.HTTP_409_CONFLICT,
+            )
+        flight.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+class AdminFlightStatusView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def put(self, request, pk):
+        flight = get_object_or_404(Flight, pk=pk)
+        serializer = FlightStatusSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        flight.status = serializer.validated_data["status"]
+        flight.save(update_fields=["status"])
+        return Response(FlightSerializer(flight).data)
+
+
+class AdminStatsView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        revenue = Booking.objects.filter(payment_status=PaymentStatus.PAID).aggregate(
+            total=Sum("total_price")
+        )["total"]
+        per_flight = Flight.objects.annotate(booking_count=Count("bookings")).values(
+            "id", "flight_no", "origin", "destination", "booking_count"
+        )
+        users = {"pending": 0, "approved": 0, "rejected": 0}
+        for row in User.objects.values("approval_status").annotate(count=Count("id")):
+            users[row["approval_status"]] = row["count"]
+
+        return Response({
+            "total_bookings": Booking.objects.count(),
+            "total_revenue": revenue or 0,
+            "bookings_per_flight": list(per_flight),
+            "users_by_status": users,
+        })

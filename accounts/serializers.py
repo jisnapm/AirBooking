@@ -44,3 +44,9 @@ class LoginSerializer(TokenObtainPairSerializer):
         data["role"] = "admin" if self.user.is_staff else "user"
         data["approval_status"] = status
         return data
+
+
+class PendingUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["id", "username", "email", "approval_status", "date_joined"]
