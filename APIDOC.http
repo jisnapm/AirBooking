@@ -1,0 +1,19 @@
+### 
+POST http://127.0.0.1:8000/api/auth/register/
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "StrongPass@123",
+  "password2": "StrongPass@123"
+}
+
+### Login
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "StrongPass@123"
+}
