@@ -1,0 +1,1 @@
+export default function FlightDetail() { return <h1 className="p-8 text-2xl">Flight detail</h1>; }
