@@ -3,12 +3,12 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from accounts.models import User
-from accounts.serializers import LoginSerializer, RegisterSerializer, PendingUserSerializer
+from accounts.serializers import LoginSerializer, RegisterSerializer, PendingUserSerializer, ApprovedTokenRefreshSerializer
 
 
 class LoginView(TokenObtainPairView):
@@ -72,3 +72,7 @@ class LogoutView(APIView):
         except TokenError:
             return Response({"error": "Invalid or expired token."}, status=status.HTTP_400_BAD_REQUEST)
         return Response({"message": "Logged out."}, status=status.HTTP_200_OK)
+
+
+class RefreshView(TokenRefreshView):
+    serializer_class = ApprovedTokenRefreshSerializer

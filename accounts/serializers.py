@@ -1,7 +1,7 @@
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
 from accounts.models import User
 
 
@@ -45,6 +45,18 @@ class LoginSerializer(TokenObtainPairSerializer):
         data["approval_status"] = status
         return data
 
+
+class ApprovedTokenRefreshSerializer(TokenRefreshSerializer):
+    """Refuse to issue new tokens to users who are no longer approved."""
+
+    def validate(self, attrs):
+        data = super().validate(attrs)
+        user_id = self.token_class(attrs["refresh"]).payload.get("user_id")
+        user = User.objects.filter(pk=user_id).first()
+        if user is None or user.approval_status != "approved":
+            raise AuthenticationFailed("Your account is not approved.")
+        return data
+    
 
 class PendingUserSerializer(serializers.ModelSerializer):
     class Meta:
