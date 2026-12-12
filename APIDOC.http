@@ -188,3 +188,42 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ### Stats
 GET http://127.0.0.1:8000/api/admin/stats/
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDY1MzAyLCJpYXQiOjE3OTcwNjM1MDIsImp0aSI6IjcyMmE5YWRiOTJiODQ2ZjQ4ODAxOTYwN2QxNmNiODVkIiwidXNlcl9pZCI6IjEifQ.1xVoiV-UkltX516B_vUG1gJZ33EhuxE6ifyklnKCJkg
+
+
+
+
+### Login
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{ "username": "testuser", "password": "StrongPass@123" }
+
+### Refresh (NEW access AND refresh token)
+POST http://127.0.0.1:8000/api/auth/token/refresh/
+Content-Type: application/json
+
+{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQxMiwiaWF0IjoxNzk3MDY2NjEyLCJqdGkiOiJkMzY4MTg2YzA5YjI0NTFmYjkxZTMwMjE1Mzc3NTJjNyIsInVzZXJfaWQiOiIyIn0.ibgjCUakWxmA6JqSa2mUPxkc_myWWOR9IRLyzPiDg8c" }
+
+### Reuse the old refresh token (it was blacklisted by rotation)
+POST http://127.0.0.1:8000/api/auth/token/refresh/
+Content-Type: application/json
+
+{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQxMiwiaWF0IjoxNzk3MDY2NjEyLCJqdGkiOiJkMzY4MTg2YzA5YjI0NTFmYjkxZTMwMjE1Mzc3NTJjNyIsInVzZXJfaWQiOiIyIn0.ibgjCUakWxmA6JqSa2mUPxkc_myWWOR9IRLyzPiDg8c" }
+
+### Logout with the NEW refresh token
+POST http://127.0.0.1:8000/api/auth/logout/
+Content-Type: application/json
+
+{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQ1NywiaWF0IjoxNzk3MDY2NjU3LCJqdGkiOiJlY2ZiM2I0OGEwMTQ0MDBiOGI3ZjFiODE4MWZiNjZhZiIsInVzZXJfaWQiOiIyIn0.4IXOiyWmAxr3m-IG6T8zw6w4aw6sak13hLc94ONsUjw" }
+
+### Refresh after logout (expect 401)
+POST http://127.0.0.1:8000/api/auth/token/refresh/
+Content-Type: application/json
+
+{ "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzY3MTQ1NywiaWF0IjoxNzk3MDY2NjU3LCJqdGkiOiJlY2ZiM2I0OGEwMTQ0MDBiOGI3ZjFiODE4MWZiNjZhZiIsInVzZXJfaWQiOiIyIn0.4IXOiyWmAxr3m-IG6T8zw6w4aw6sak13hLc94ONsUjw" }
+
+### Logout with invalid token
+POST http://127.0.0.1:8000/api/auth/logout/
+Content-Type: application/json
+
+{ "refresh": "abc" }
