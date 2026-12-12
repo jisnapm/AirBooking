@@ -10,6 +10,10 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from accounts.models import User
 from accounts.serializers import LoginSerializer, RegisterSerializer, PendingUserSerializer, ApprovedTokenRefreshSerializer
 
+import logging
+from accounts.tasks import send_approval_email
+
+logger = logging.getLogger(__name__)
 
 class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
@@ -45,7 +49,10 @@ class ApproveUserView(APIView):
             )
         user.approval_status = "approved"
         user.save(update_fields=["approval_status"])
-        # todo: send approval email with Celery
+        try:
+            send_approval_email.delay(user.id)
+        except Exception:
+            logger.exception("Could not send approval email to user %s", user.id)
         return Response({"message": f"{user.username} approved."})
 
 

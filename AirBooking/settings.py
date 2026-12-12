@@ -152,8 +152,34 @@ STATIC_URL = 'static/'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+SMTP_USER = os.getenv("SMTP_USER")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
+
+if SMTP_USER and SMTP_PASSWORD:
+    # Real emails through Gmail SMTP (credentials come from .env)
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.getenv("SMTP_HOST", "smtp.gmail.com"),
+                "port": int(os.getenv("SMTP_PORT", "587")),
+                "use_tls": True,
+                "username": SMTP_USER,
+                "password": SMTP_PASSWORD,
+                "timeout": 10,
+            },
+        },
+    }
+    DEFAULT_FROM_EMAIL = f"AirBooking <{SMTP_USER}>"
+else:
+    # No credentials: print emails in the terminal instead
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
+    DEFAULT_FROM_EMAIL = "AirBooking <noreply@airbooking.local>"
+
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
+CELERY_TASK_ALWAYS_EAGER = os.getenv("CELERY_EAGER", "True") == "True"
+CELERY_TASK_EAGER_PROPAGATES = True

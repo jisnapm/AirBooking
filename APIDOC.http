@@ -119,14 +119,22 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 
 
 # ADMIN
+### 
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
 
-### Pending users (expect 200 with admin token, 403 with a normal user)
+{
+  "username": "jisnapm",
+  "password": "Jisna@987"
+}
+
+### Pending users 
 GET http://127.0.0.1:8000/api/admin/users/pending/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYzNTY5LCJpYXQiOjE3OTcwNjE3NjksImp0aSI6ImQwZWZjOWQ3Mzc0MDQ5YzY4ZmNlZDc1Mjk4ODAzM2EyIiwidXNlcl9pZCI6IjEifQ.WjML4daivYG0lQgVKmtzi8Pa1RQ1MszYrH_veM1crKw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDc0MzQxLCJpYXQiOjE3OTcwNzI1NDEsImp0aSI6IjUyNjFmNzA1MGU1NTQ4ZDNiYjlmM2EyNTNkOWQ0NGEzIiwidXNlcl9pZCI6IjEifQ.Hf6Kz7ii0LSaAg9XQAM8QcHNWCThcfpZE2tvns6FCPM
 
 ### Approve
 POST http://127.0.0.1:8000/api/admin/users/3/approve/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYzNTY5LCJpYXQiOjE3OTcwNjE3NjksImp0aSI6ImQwZWZjOWQ3Mzc0MDQ5YzY4ZmNlZDc1Mjk4ODAzM2EyIiwidXNlcl9pZCI6IjEifQ.WjML4daivYG0lQgVKmtzi8Pa1RQ1MszYrH_veM1crKw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDc0MzQxLCJpYXQiOjE3OTcwNzI1NDEsImp0aSI6IjUyNjFmNzA1MGU1NTQ4ZDNiYjlmM2EyNTNkOWQ0NGEzIiwidXNlcl9pZCI6IjEifQ.Hf6Kz7ii0LSaAg9XQAM8QcHNWCThcfpZE2tvns6FCPM
 
 ### Reject
 POST http://127.0.0.1:8000/api/admin/users/3/reject/
