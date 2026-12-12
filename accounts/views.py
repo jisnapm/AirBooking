@@ -1,4 +1,4 @@
-from rest_framework import generics
+from rest_framework.views import APIView 
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
@@ -10,15 +10,11 @@ class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
 
 
-class RegisterView(generics.CreateAPIView):
-    serializer_class = RegisterSerializer
+class RegisterView(APIView):
     permission_classes = [AllowAny]
 
-    def create(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data)
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(
-            {"message": "Registration successful. Awaiting admin approval."},
-            status=201,
-        )
+        return Response({"message": "Registration successful. Awaiting admin approval."}, status=201)
