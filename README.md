@@ -142,25 +142,25 @@ sequenceDiagram
     participant API as Django API
     participant C as Celery task
     U->>API: POST /auth/register/
-    API-->>U: 201 (status: pending)
+    API-->>U: 201 Created - status pending
     U->>API: POST /auth/login/
-    API-->>U: 401 "awaiting admin approval"
-    A->>API: POST /admin/users/{id}/approve/
-    API->>C: send_approval_email(user_id)
+    API-->>U: 401 awaiting admin approval
+    A->>API: POST /admin/users/ID/approve/
+    API->>C: send_approval_email
     C-->>U: approval email
     U->>API: POST /auth/login/
-    API-->>U: access + refresh tokens
+    API-->>U: access and refresh tokens
 ```
 
 ### Architecture
 ```mermaid
 flowchart LR
-    R[React + Vite<br/>Tailwind, Axios] -- JWT --> D[Django REST API]
-    D --> DB[(SQLite)]
-    D --> Q[Celery<br/>approval emails]
-    D --> AL[AirLabs API]
-    D -.fallback.-> OS[OpenSky Network]
-    Q --> M[Gmail SMTP / console]
+    R["React + Vite<br/>Tailwind, Axios"] -->|JWT| D["Django REST API"]
+    D --> DB[("SQLite")]
+    D --> Q["Celery<br/>approval emails"]
+    D --> AL["AirLabs API"]
+    D -. fallback .-> OS["OpenSky Network"]
+    Q --> M["Gmail SMTP or console"]
 ```
 
 ### Data model
@@ -172,7 +172,7 @@ erDiagram
         int id
         string username
         string email
-        string approval_status "pending | approved | rejected"
+        string approval_status "pending, approved, rejected"
         bool is_staff
     }
     FLIGHT {
@@ -186,15 +186,15 @@ erDiagram
         decimal price
         int total_seats
         int available_seats
-        string status "on_time | delayed | cancelled"
+        string status "on_time, delayed, cancelled"
     }
     BOOKING {
         int id
         string booking_reference
         int seats_booked
         decimal total_price
-        string payment_status "paid | failed | refunded"
-        string status "confirmed | cancelled"
+        string payment_status "paid, failed, refunded"
+        string status "confirmed, cancelled"
         datetime created_at
     }
 ```
