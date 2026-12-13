@@ -256,3 +256,10 @@ POST http://127.0.0.1:8000/api/auth/logout/
 Content-Type: application/json
 
 { "refresh": "abc" }
+
+
+
+###
+GET http://127.0.0.1:8000/api/flights/1/live/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDk2ODA3LCJpYXQiOjE3OTcwOTUwMDcsImp0aSI6IjAzNzcyNGQxZThhZDRmYjJiNjZkYzZkYmQ2M2UwMjFmIiwidXNlcl9pZCI6IjIifQ.QH_okwhlqy08xis-5CFUj8e1R8vBkKEMYmXe6Ee3I6A
