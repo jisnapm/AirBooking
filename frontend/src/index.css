@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+@theme {
+    /* Brand: wine #72383D (shade 600) */
+    --color-sky-50: #f7f3f3;
+    --color-sky-100: #eee7e8;
+    --color-sky-200: #dacbcd;
+    --color-sky-300: #c0a5a8;
+    --color-sky-400: #a37e81;
+    --color-sky-500: #8a5a5e;
+    --color-sky-600: #72383d;
+    --color-sky-700: #603033;
+    --color-sky-800: #4f282a;
+    --color-sky-900: #3e2021;
+    --color-sky-950: #2f1a19;
+
+    /* Neutrals: warm cream / taupe / dark brown */
+    --color-slate-50: #efe9e1;
+    --color-slate-100: #e6dfd6;
+    --color-slate-200: #d1c7bd;
+    --color-slate-300: #ac9c8d;
+    --color-slate-400: #8a7d71;
+    --color-slate-500: #6a5f57;
+    --color-slate-600: #554b44;
+    --color-slate-700: #433a35;
+    --color-slate-800: #322d29;
+    --color-slate-900: #221e1b;
+    --color-slate-950: #181513;
+}

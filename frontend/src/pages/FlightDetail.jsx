@@ -1,3 +1,4 @@
+import LiveTracker from "../components/LiveTracker";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "../api/axios";
@@ -139,7 +140,7 @@ export default function FlightDetail() {
             </div>
           </dl>
         </div>
-
+        <LiveTracker flightId={flight.id} />
         {/* Booking panel */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4 h-fit">
           {booking ? (
