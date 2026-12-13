@@ -77,6 +77,14 @@ function TripCard({ booking, onCancel, cancelling }) {
             {booking.payment_status}
           </span>
           <p className="text-xs text-slate-400">Booked {formatDate(booking.created_at)}</p>
+          {!isCancelled && (
+            <Link
+              to={`/flights/${flight.id}`}
+              className="inline-block text-sm font-medium text-sky-700 hover:underline"
+            >
+              Track flight →
+            </Link>
+          )}
           {canCancel && (
             <button
               onClick={() => onCancel(booking)}

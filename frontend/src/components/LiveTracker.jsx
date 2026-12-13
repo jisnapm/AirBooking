@@ -52,24 +52,31 @@ export default function LiveTracker({ flightId }) {
             )}
             {LABELS[live.status] || live.status}
           </p>
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-            <div>
-              <dt className="text-slate-400">Altitude</dt>
-              <dd className="font-medium">{live.altitude_m != null ? `${Math.round(live.altitude_m)} m` : "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">Speed</dt>
-              <dd className="font-medium">{live.speed_kmh != null ? `${Math.round(live.speed_kmh)} km/h` : "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">Latitude</dt>
-              <dd className="font-medium">{live.lat != null ? live.lat.toFixed(3) : "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">Longitude</dt>
-              <dd className="font-medium">{live.lng != null ? live.lng.toFixed(3) : "—"}</dd>
-            </div>
-          </dl>
+
+          {live.status === "scheduled" ? (
+            <p className="text-sm text-slate-500">
+              This aircraft has not taken off yet, so there is no position data.
+            </p>
+          ) : (
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+              <div>
+                <dt className="text-slate-400">Altitude</dt>
+                <dd className="font-medium">{live.altitude_m != null ? `${Math.round(live.altitude_m)} m` : "—"}</dd>
+              </div>
+              <div>
+                <dt className="text-slate-400">Speed</dt>
+                <dd className="font-medium">{live.speed_kmh != null ? `${Math.round(live.speed_kmh)} km/h` : "—"}</dd>
+              </div>
+              <div>
+                <dt className="text-slate-400">Latitude</dt>
+                <dd className="font-medium">{live.lat != null ? live.lat.toFixed(3) : "—"}</dd>
+              </div>
+              <div>
+                <dt className="text-slate-400">Longitude</dt>
+                <dd className="font-medium">{live.lng != null ? live.lng.toFixed(3) : "—"}</dd>
+              </div>
+            </dl>
+          )}
         </div>
       )}
     </div>

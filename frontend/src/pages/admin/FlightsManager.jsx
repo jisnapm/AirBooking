@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../../api/axios";
 import StatusBadge from "../../components/StatusBadge";
 import { formatDate, formatPrice, formatTime } from "../../utils/format";
@@ -330,6 +331,12 @@ export default function FlightsManager() {
                                             <option key={o.value} value={o.value}>{o.label}</option>
                                         ))}
                                     </select>
+                                    <Link
+                                        to={`/flights/${flight.id}`}
+                                        className="text-sm border border-slate-300 hover:bg-slate-50 rounded-lg px-3 py-1"
+                                    >
+                                        Track
+                                    </Link>
                                     <button
                                         onClick={() => startEdit(flight)}
                                         className="text-sm border border-slate-300 hover:bg-slate-50 rounded-lg px-3 py-1"
