@@ -1,4 +1,7 @@
 import random
+import requests
+from django.conf import settings
+from django.core.cache import cache
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -215,4 +218,122 @@ class AdminStatsView(APIView):
             "total_revenue": revenue or 0,
             "bookings_per_flight": list(per_flight),
             "users_by_status": users,
+        })
+
+
+# ---------- Live flight status: AirLabs first, OpenSky Network as fallback ----------
+
+# IATA airline code -> ICAO callsign prefix used by OpenSky
+CALLSIGN_PREFIX = {
+    "AI": "AIC",  # Air India
+    "6E": "IGO",  # IndiGo
+    "UK": "VTI",  # Vistara
+    "SG": "SEJ",  # SpiceJet
+    "IX": "AXB",  # Air India Express
+    "QP": "AKJ",  # Akasa Air
+}
+OPENSKY_URL = "https://opensky-network.org/api/states/all"
+INDIA_BOX = {"lamin": 6, "lomin": 68, "lamax": 36, "lomax": 98}
+
+
+def fetch_airlabs(flight_no):
+    """Live data from AirLabs, or None when there is nothing (so we fall back to OpenSky)."""
+    if not settings.AIRLABS_API_KEY:
+        return None
+    cache_key = f"airlabs:{flight_no}"
+    data = cache.get(cache_key)
+    if data is None:
+        data = {}
+        try:
+            r = requests.get(
+                "https://airlabs.co/api/v9/flight",
+                params={"flight_iata": flight_no, "api_key": settings.AIRLABS_API_KEY},
+                timeout=5,
+            )
+            body = r.json()
+            if isinstance(body, dict) and not body.get("error"):
+                info = body.get("response", body)  # works with or without a wrapper
+                if isinstance(info, dict) and info.get("status"):
+                    data = {
+                        "available": True,
+                        "status": info.get("status"),
+                        "lat": info.get("lat"),
+                        "lng": info.get("lng"),
+                        "altitude_m": info.get("alt"),
+                        "speed_kmh": info.get("speed"),
+                        "updated": info.get("updated"),
+                        "source": "AirLabs",
+                        "dep_iata": info.get("dep_iata"),
+                        "arr_iata": info.get("arr_iata"),
+                    }
+        except (requests.RequestException, ValueError):
+            pass
+        cache.set(cache_key, data, 60)
+    return data or None
+
+
+def get_india_states():
+    """All aircraft over India from OpenSky, cached 2 min. False = provider failed."""
+    states = cache.get("opensky:india")
+    if states is None:
+        try:
+            r = requests.get(OPENSKY_URL, params=INDIA_BOX, timeout=8)
+            r.raise_for_status()
+            states = r.json().get("states") or []
+            cache.set("opensky:india", states, 120)
+        except (requests.RequestException, ValueError):
+            states = False
+            cache.set("opensky:india", False, 300)  # back off for 5 min
+    return states
+
+
+def find_state(states, flight_no):
+    flight_no = flight_no.upper().replace(" ", "")
+    code, number = flight_no[:2], flight_no[2:]
+    prefix = CALLSIGN_PREFIX.get(code)
+    if not prefix or not number:
+        return None
+    wanted = {prefix + number, prefix + number.lstrip("0")}
+    for s in states:
+        if len(s) > 9 and (s[1] or "").strip().upper() in wanted:
+            return s
+    return None
+
+
+class FlightLiveView(APIView):
+    """Live position of a flight. Always returns 200 so the page never breaks."""
+
+    def get(self, request, pk):
+        flight = Flight.objects.filter(pk=pk).first()
+        if not flight:
+            return Response({"error": "Flight not found."}, status=404)
+
+        live = fetch_airlabs(flight.flight_no)
+        if live:
+            dep, arr = live.get("dep_iata"), live.get("arr_iata")
+            if dep and arr and (dep != flight.origin or arr != flight.destination):
+                return Response({
+                    "available": False,
+                    "reason": f"The real flight {flight.flight_no} is currently flying {dep} → {arr}, "
+                              f"which is a different route from this one.",
+                })
+            return Response(live)
+
+        states = get_india_states()
+        if states is False:
+            return Response({"available": False, "reason": "Live data provider is unavailable right now."})
+
+        s = find_state(states, flight.flight_no)
+        if s is None:
+            return Response({"available": False, "reason": "This flight is not in the air right now."})
+
+        return Response({
+            "available": True,
+            "status": "on-ground" if s[8] else "en-route",
+            "lat": s[6],
+            "lng": s[5],
+            "altitude_m": s[7],
+            "speed_kmh": round(s[9] * 3.6) if s[9] is not None else None,
+            "updated": s[4],
+            "source": "OpenSky Network",
         })
