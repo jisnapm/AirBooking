@@ -19,7 +19,7 @@ Built for the **YuAI Soft Solutions Python Full Stack Developer Intern** assignm
 
 ## 🎬 Demo
 
-**Video walkthrough (6 min):** [▶ Watch on YouTube](https://drive.google.com/file/d/1IoUp24OdzNSF2xhdA2wceqTuqy-8p-MJ/view)
+**Video walkthrough (6 min):** [▶ Watch Demo Video](https://drive.google.com/file/d/1IoUp24OdzNSF2xhdA2wceqTuqy-8p-MJ/view)
 Part 1: full demo. Part 2: approval rules and real-time updates.
 
 **Try it yourself:** log in as `admin` / `Admin@12345` or `demo` / `Demo@12345` after the [quick start](#-quick-start).
